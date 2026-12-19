@@ -4,21 +4,26 @@ Day 19, “Your own Sims”, for [Advent of AI Slop](https://advent-of-slop.ques
 
 **Play: https://jakozaur.github.io/advent-of-slop-19-your-own-sims/**
 
-A Sims-style life simulator where the household is germs living in a four-room dollhouse
-(kitchen, bathroom, living room, sponge nursery). There are no human interactions — humans
-are weather. Germs have inverted Sims needs (Hunger, **Filth**, Energy, Social, Fun), plumbobs,
-Simlish speech bubbles, and life goals nobody asked for.
+A Sims-style life simulator where the household is germs in a four-room dollhouse
+(kitchen, bathroom, living room, sponge nursery). No human interactions — humans are weather.
 
-- Click a germ to inspect its name, strain, needs, health, mood and infection count.
-- Germs seek out the Fridge (back), Bin of Glory, Toilet of Dreams, Toothbrush Disco,
-  Warm Sponge Bed and the Doorknob — Grand Central for all transmission.
-- When germs gossip, gossip spreads: strains transmit on contact and occasionally mutate
-  into things like *Glitter Sneezewave* or *Extra-Moist Giggleplague*.
-- Happy germs divide by mitosis. Old or over-cleaned germs become ghosts (briefly, as particles).
-- Torment/treat buttons: 🤧 Sneeze!, 🍕 Drop pizza, 🦠 Add germ, 🪩 Doorknob party,
-  🧼 HANDWASH (bathroom catastrophe) and 🧴 Disinfectant (localised meteor).
-- Speed controls (pause / 1× / 2× / 4×), a day clock, colony stats, strain census,
-  population chart and a household news ticker (“A toddler licked the doorknob. Morale soars.”).
+## The game (simplified after playtesting)
+
+**🏆 Quest: beat the BIG WASH.** Before midnight, grow the colony to **30 germs** and discover
+**2 mutations** — then survive the Big Wash with **10+ germs**. You get a score, a win/lose
+card, and a fresh colony button. After that, free play.
+
+Three buttons, three needs, twelve germs you might actually remember:
+
+- **🤧 Sneeze!** imports 6 new citizens · **🍕 Drop pizza** drops an actual pizza germs stampede to
+  and eat · **🧼 HANDWASH** floods the bathroom (germs get a warning and flee). All on cooldowns.
+- Every germ has 3 needs (🍔 Food, 💩 Filth, 😴 Energy — hygiene is inverted, showers are trauma),
+  a plumbob, a Simlish vocabulary, and **one personality trait with a real effect**:
+  Soap-dodger, Doorknob gossip, Crumb hoarder, or Fast divider.
+- Click a germ to meet it; **drag** it somewhere rude (the shower, the doorknob).
+- Gossip spreads strains, and strains are real: each has a spread rate, and mutations grant an
+  inherited power — soap-resistant, super-spreader, fast-dividing, or hardy — announced with a banner.
+- The news log only reports things that actually happened in the simulation.
 
 ```sh
 pnpm install
@@ -34,8 +39,9 @@ pnpm build    # typecheck and build to dist/; must pass before a push
 
 ## How it was made
 
-Built in one shot with Muse Wonder 1.0 running in T3 Code (Cursor harness), directed by
-Jacek Migdal, who specified: funny Sims, but germs spreading instead of human interactions.
-The agent created the repository from the template, enabled GitHub Pages from GitHub Actions,
-wrote the simulation, verified `pnpm build`, screenshotted the running page for
-`public/preview.png` (1200×630), and pushed to `main`. Token count was not tracked for this run.
+Built with Muse Wonder 1.0 in T3 Code (Cursor harness), directed by Jacek Migdal:
+funny Sims, but germs spreading instead of human interactions. A second pass implemented
+held-out reviews from two independent subagents (a casual gamer and a Hacker News sceptic):
+they demanded a goal, fewer buttons and needs, fewer-but-bigger germs, real mutations,
+a pizza that exists, and bug fixes — all implemented and re-verified in a real browser
+(full quest run to the Big Wash ending). Token count was not tracked.
